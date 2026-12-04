@@ -25,3 +25,6 @@
 - Differenciate between current and previous coursework, so current is prioritized and previous is archived for reference and review from time to time
 
 - Use JEV like system to organize and prioritize tasks, projects, and learning objectives, and retrieve relevant information from the knowledge database as needed / RAG graph is another option 
+
+- Use spaced repetition and active recall techniques to enhance learning and retention of information, with reminders and notifications for review sessions
+- Use notes for the content, and then associated subnotes where the user rewrites from memory and then compares with the original notes to identify gaps in understanding and reinforce learning
