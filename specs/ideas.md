@@ -32,3 +32,5 @@
 - Add suport to run code snippets in various programming languages, with syntax highlighting and error checking, to facilitate learning and experimentation with coding concepts as well as rendering of the code output in a visual way to allow visual explanations and simulations to learn 
 
 - Make index for university (and other when it is useful) subjects as a mind map instead of a list of pages/topics
+
+- Use scores generated from exam/questions or overall understanding on notes/topics to feedback the user on their learning progress and areas that need improvement, and adjust the learning plan accordingly as well as using it for the spaced repetition and active recall techniques to enhance learning and retention of information.
