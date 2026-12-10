@@ -75,8 +75,8 @@ Verify the architecture decisions listed in section 15 before building the compl
 - [ ] Compare the candidate Markdown editor against the minimum editor requirements.
 - [ ] Verify Wikilinks remain in Markdown edit and preview modes.
 - [ ] Verify the graph library renders and interacts with a few thousand nodes.
-- [ ] Define the app-state/cache location separately from authored Markdown.
-- [ ] Define frontmatter and conflict backup policies.
+- [x] Define the app-state/cache location separately from authored Markdown.
+- [x] Define frontmatter and conflict backup policies.
 
 #### Code verification
 
