@@ -1,0 +1,18 @@
+[package]
+name = "complete-learning-harness"
+version = "0.1.0"
+description = "Complete Learning Harness - local-first Markdown knowledge vault"
+authors = ["Complete Learning Harness"]
+edition = "2021"
+
+[lib]
+name = "complete_learning_harness_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

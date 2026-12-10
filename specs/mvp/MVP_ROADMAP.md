@@ -68,7 +68,7 @@ Verify the architecture decisions listed in section 15 before building the compl
 
 #### Features
 
-- [ ] Create a minimal Tauri desktop shell.
+- [x] Create a minimal Tauri desktop shell.
 - [ ] Create or run the Tauri shell on at least one mobile target.
 - [ ] Verify direct vault-folder access through a platform adapter.
 - [ ] Verify SQLite FTS5 availability and migrations on target platforms.
@@ -89,10 +89,10 @@ Verify the architecture decisions listed in section 15 before building the compl
 
 #### Manual verification
 
-- [ ] Open the app on a Windows PC.
+- [x] Open the app on a Windows PC.
 - [ ] Open the app on at least one Android/iOS target selected for the MVP.
 - [ ] Enter mobile text, insert a Wikilink and reopen the note.
-- [ ] Confirm the UI uses Spanish for labels and messages.
+- [x] Confirm the UI uses Spanish for labels and messages.
 - [ ] Record editor, graph and SQLite POC outcomes before implementation continues.
 
 ### Exit criteria

@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Frontend build output & caches
+dist/
+coverage/
+*.tsbuildinfo
+
+# Tauri / Rust build artifacts & generated schemas
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Derived local SQLite state (never tracked in git)
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+
+# Logs and local env
+*.log
+.env*
+
+# OS junk
+.DS_Store
+Thumbs.db

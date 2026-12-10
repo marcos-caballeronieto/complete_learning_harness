@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permisos mínimos locales para Complete Learning Harness (sin red)",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}
