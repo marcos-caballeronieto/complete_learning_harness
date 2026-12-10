@@ -28,3 +28,5 @@
 
 - Use spaced repetition and active recall techniques to enhance learning and retention of information, with reminders and notifications for review sessions
 - Use notes for the content, and then associated subnotes where the user rewrites from memory and then compares with the original notes to identify gaps in understanding and reinforce learning
+
+- Add suport to run code snippets in various programming languages, with syntax highlighting and error checking, to facilitate learning and experimentation with coding concepts as well as rendering of the code output in a visual way to allow visual explanations and simulations to learn 
