@@ -70,7 +70,7 @@ Verify the architecture decisions listed in section 15 before building the compl
 
 - [x] Create a minimal Tauri desktop shell.
 - [ ] Create or run the Tauri shell on at least one mobile target.
-- [ ] Verify direct vault-folder access through a platform adapter.
+- [x] Verify direct vault-folder access through a platform adapter.
 - [ ] Verify SQLite FTS5 availability and migrations on target platforms.
 - [ ] Compare the candidate Markdown editor against the minimum editor requirements.
 - [ ] Verify Wikilinks remain in Markdown edit and preview modes.
@@ -80,8 +80,8 @@ Verify the architecture decisions listed in section 15 before building the compl
 
 #### Code verification
 
-- [ ] Automated startup test opens, closes and reopens a known temporary vault.
-- [ ] Platform-adapter tests cover all native file operations used by the MVP.
+- [x] Automated startup test opens, closes and reopens a known temporary vault.
+- [x] Platform-adapter tests cover all native file operations used by the MVP.
 - [ ] Editor POC test writes and reopens representative Markdown structures.
 - [ ] FTS5 POC test creates, searches and deletes a test index.
 - [ ] Large-node POC test records render and interaction timing.

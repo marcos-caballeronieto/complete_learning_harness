@@ -132,6 +132,12 @@ body {
   font-size: 0.92rem;
 }
 
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .btn-primary {
   appearance: none;
   border: 1px solid var(--accent);
@@ -149,6 +155,27 @@ body {
 }
 
 .btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #e5eaf1;
+}
+
+.btn-secondary:disabled {
   opacity: 0.65;
   cursor: not-allowed;
 }

@@ -1,10 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { App } from './App';
 import { ES_STRINGS } from './i18n/es';
-import type { ShellAdapter, ShellInfo } from './platform';
+import type { PlatformAdapters, ShellAdapter, ShellInfo } from './platform';
 
 function collectSourceFiles(dir: string): string[] {
   const entries = fs.readdirSync(dir, { withFileTypes: true });
@@ -63,6 +63,95 @@ describe('Phase 0 Spanish shell (NFR-13 & platform adapter boundary)', () => {
     const alert = await screen.findByRole('alert');
     expect(alert).toHaveTextContent(ES_STRINGS.diagnostics.errorPrefix);
     expect(alert).toHaveTextContent('fallo de prueba');
+  });
+
+  it('FR-01: opens and closes a vault through injected PlatformAdapters', async () => {
+    const stateStore = new Map<string, unknown>();
+    const adapters: PlatformAdapters = {
+      shell: {
+        getShellInfo: async () => ({
+          appName: 'Complete Learning Harness',
+          appVersion: '0.1.0',
+          platform: 'windows-x86_64',
+          locale: 'es',
+          offlineOnly: true,
+          appLocalDataDir: 'C:\\AppState',
+          runtime: 'tauri',
+        }),
+      },
+      vaultFs: {
+        pickVaultFolder: async () => 'C:\\BovedaPrueba',
+        validateVaultPath: async (root) => ({
+          valid: true,
+          canonicalPath: root,
+          reason: null,
+        }),
+        listEntries: async () => [
+          {
+            relativePath: 'Inicio.md',
+            name: 'Inicio.md',
+            kind: 'file',
+            extension: 'md',
+            isMarkdown: true,
+            isHidden: false,
+            size: 120,
+            modifiedAt: null,
+          },
+          {
+            relativePath: 'notas.txt',
+            name: 'notas.txt',
+            kind: 'file',
+            extension: 'txt',
+            isMarkdown: false,
+            isHidden: false,
+            size: 20,
+            modifiedAt: null,
+          },
+        ],
+        readTextFile: async () => {
+          throw new Error('not needed');
+        },
+        writeTextFileAtomic: async () => {
+          throw new Error('not needed');
+        },
+        readFileMetadata: async () => {
+          throw new Error('not needed');
+        },
+        createFolder: async () => {},
+        renameEntry: async () => {},
+        moveEntry: async () => {},
+        trashEntry: async () => ({
+          recoveredByOs: true,
+          mechanism: 'os-trash',
+          backupPath: null,
+        }),
+        exists: async () => false,
+      },
+      appState: {
+        getAppStateDir: async () => 'C:\\AppState',
+        getVaultStateDir: async () => 'C:\\AppState\\vaults\\abc123',
+        readStateJson: async <T,>(vaultRoot: string | null, rel: string) =>
+          (stateStore.get(`${vaultRoot ?? 'root'}:${rel}`) as T | undefined) ?? null,
+        writeStateJson: async (vaultRoot, rel, data) => {
+          stateStore.set(`${vaultRoot ?? 'root'}:${rel}`, data);
+        },
+        deleteVaultState: async () => {},
+        writeConflictBackup: async () => 'C:\\AppState\\backup.md',
+      },
+    };
+
+    render(<App platformAdapters={adapters} />);
+    await screen.findByText('windows-x86_64');
+
+    expect(screen.getByText(ES_STRINGS.vault.noVaultOpen)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: ES_STRINGS.vault.pickButton }));
+
+    expect(await screen.findByText('C:\\BovedaPrueba')).toBeInTheDocument();
+    expect(screen.getByText('C:\\AppState\\vaults\\abc123')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: ES_STRINGS.vault.closeButton }));
+    expect(screen.getByText(ES_STRINGS.vault.noVaultOpen)).toBeInTheDocument();
   });
 
   it('keeps @tauri-apps/* imports isolated inside src/platform/tauri/', () => {

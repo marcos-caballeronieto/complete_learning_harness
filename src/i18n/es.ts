@@ -28,12 +28,30 @@ export const ES_STRINGS = {
     stateNote:
       'El índice SQLite, las cachés y las copias de respaldo de conflictos se almacenan en esta ruta local del dispositivo y nunca dentro de las carpetas sincronizadas de tu bóveda.',
   },
+  vault: {
+    heading: 'Acceso directo a la bóveda (Paso 0.3)',
+    description:
+      'Selecciona una carpeta de bóveda en tu dispositivo. Los archivos Markdown se leen directamente y ningún metadato de la aplicación se escribe dentro de la bóveda.',
+    pickButton: 'Seleccionar carpeta de bóveda',
+    reopenButton: 'Reabrir última bóveda',
+    closeButton: 'Cerrar bóveda',
+    openingStatus: 'Abriendo bóveda…',
+    noVaultOpen: 'No hay ninguna bóveda abierta actualmente.',
+    noLastVaultFound: 'No se encontró ninguna bóveda abierta anteriormente.',
+    errorPrefix: 'Error al acceder a la bóveda:',
+    fields: {
+      vaultRoot: 'Carpeta de bóveda activa',
+      markdownCount: 'Notas Markdown (.md)',
+      otherFilesCount: 'Otros archivos intactos',
+      stateDir: 'Estado local de esta bóveda (aislado)',
+    },
+  },
   roadmap: {
     heading: 'Estado de prototipos (Fase 0)',
     cards: [
       {
         title: 'Bóveda y adaptador nativo',
-        status: 'En curso (Paso 0.3)',
+        status: 'Completado (Paso 0.3)',
         detail: 'Acceso directo a carpetas, escrituras atómicas y pruebas sin interfaz.',
       },
       {
