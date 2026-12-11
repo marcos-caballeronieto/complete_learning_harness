@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+import { EditorPocPanel } from './editor/EditorPocPanel';
 import { ES_STRINGS } from './i18n/es';
 import {
   createPlatformAdapters,
@@ -391,6 +392,11 @@ export function App({ shellAdapter, platformAdapters }: AppProps) {
           ) : null}
         </section>
       ) : null}
+
+      <EditorPocPanel
+        vaultRoot={vaultSession?.vaultRoot ?? null}
+        vaultFs={adapters.vaultFs}
+      />
 
       <section className="panel" aria-labelledby="diag-heading">
         <div className="panel-header">

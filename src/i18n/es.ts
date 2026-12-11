@@ -69,6 +69,30 @@ export const ES_STRINGS = {
     ftsReady: 'FTS5 activo',
     ftsMissing: 'FTS5 no disponible',
   },
+  editor: {
+    heading: 'Editor Markdown y Wikilinks (Paso 0.5)',
+    description:
+      'Prototipo con Milkdown (CommonMark + GFM), modo Markdown puro y vista previa segura. Los enlaces [[Título]] y el encabezado YAML se conservan intactos.',
+    modeLabel: 'Modos del editor',
+    modes: {
+      wysiwyg: 'WYSIWYG (Milkdown)',
+      raw: 'Markdown puro',
+      preview: 'Vista previa',
+    },
+    rawAriaLabel: 'Contenido en Markdown puro',
+    notePathLabel: 'Ruta relativa de la nota de prueba en la bóveda',
+    saveButton: 'Guardar en bóveda (atómico)',
+    reopenButton: 'Reabrir desde bóveda',
+    savedPrefix: 'Guardado de forma atómica en',
+    reopenedPrefix: 'Reabierto desde la bóveda:',
+    saveErrorPrefix: 'Error al guardar la nota:',
+    openErrorPrefix: 'Error al reabrir la nota:',
+    wikilinksDetected: 'Wikilinks detectados',
+    totalLinksDetected: 'Enlaces totales',
+    selectedWikilink: 'Wikilink pulsado',
+    vaultHint:
+      'Abre una carpeta de bóveda arriba para probar el guardado atómico y la reapertura directa en disco.',
+  },
   roadmap: {
     heading: 'Estado de prototipos (Fase 0)',
     cards: [
@@ -84,7 +108,7 @@ export const ES_STRINGS = {
       },
       {
         title: 'Editor Markdown y Wikilinks',
-        status: 'Pendiente (Paso 0.5)',
+        status: 'Completado (Paso 0.5)',
         detail: 'Preservación de enlaces [[Título]] entre edición y vista previa.',
       },
       {
