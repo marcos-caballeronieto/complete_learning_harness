@@ -46,6 +46,29 @@ export const ES_STRINGS = {
       stateDir: 'Estado local de esta bóveda (aislado)',
     },
   },
+  index: {
+    heading: 'Índice SQLite FTS5 (Paso 0.4)',
+    description:
+      'Índice derivado y reconstruible desde Markdown. Puedes eliminar la base de datos local y regenerarla sin tocar tus notas.',
+    rebuildButton: 'Reindexar bóveda',
+    rebuildingButton: 'Reindexando…',
+    deleteButton: 'Eliminar índice local',
+    searchPlaceholder: 'Buscar en título y contenido…',
+    searchButton: 'Buscar',
+    searchingButton: 'Buscando…',
+    errorPrefix: 'Error en el índice SQLite:',
+    deletedNotice:
+      'El índice SQLite local fue eliminado. Los archivos Markdown permanecen intactos.',
+    noResults: 'No se encontraron notas para esa búsqueda.',
+    fields: {
+      sqliteVersion: 'Motor SQLite / FTS5',
+      indexedNotes: 'Notas indexadas',
+      elapsedMs: 'Última reindexación',
+      warnings: 'Advertencias de análisis',
+    },
+    ftsReady: 'FTS5 activo',
+    ftsMissing: 'FTS5 no disponible',
+  },
   roadmap: {
     heading: 'Estado de prototipos (Fase 0)',
     cards: [
@@ -56,7 +79,7 @@ export const ES_STRINGS = {
       },
       {
         title: 'Índice SQLite FTS5',
-        status: 'Pendiente (Paso 0.4)',
+        status: 'Completado (Paso 0.4)',
         detail: 'Búsqueda de texto completo reconstruible desde los archivos Markdown.',
       },
       {

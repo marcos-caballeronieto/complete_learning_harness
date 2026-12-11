@@ -1,4 +1,5 @@
 pub mod app_state;
+pub mod sqlite_index;
 pub mod vault_fs;
 
 use serde::Serialize;
@@ -7,6 +8,7 @@ use std::path::PathBuf;
 use tauri::Manager;
 use tauri_plugin_dialog::{DialogExt, FilePath};
 
+use crate::sqlite_index::{IndexHealth, RebuildSummary, SearchResult};
 use crate::vault_fs::{FileMetadata, TextFileReadResult, TrashResult, VaultEntry, VaultValidationResult};
 
 #[derive(Debug, Clone, Serialize, PartialEq, Eq)]
@@ -214,6 +216,46 @@ fn write_conflict_backup(
     )
 }
 
+#[tauri::command]
+fn index_check_health(app: tauri::AppHandle, vault_root: String) -> Result<IndexHealth, String> {
+    let app_data = resolve_app_local_data_dir(&app)?;
+    let state_dir = app_state::get_vault_state_dir(&app_data, &PathBuf::from(vault_root));
+    sqlite_index::check_health(&state_dir)
+}
+
+#[tauri::command]
+fn index_rebuild_from_vault(
+    app: tauri::AppHandle,
+    vault_root: String,
+) -> Result<RebuildSummary, String> {
+    let app_data = resolve_app_local_data_dir(&app)?;
+    let vault_path = PathBuf::from(&vault_root);
+    let state_dir = app_state::get_vault_state_dir(&app_data, &vault_path);
+    sqlite_index::rebuild_index_from_vault(&vault_path, &state_dir)
+}
+
+#[tauri::command]
+fn index_search_fts(
+    app: tauri::AppHandle,
+    vault_root: String,
+    query: String,
+    limit: Option<usize>,
+) -> Result<Vec<SearchResult>, String> {
+    let app_data = resolve_app_local_data_dir(&app)?;
+    let state_dir = app_state::get_vault_state_dir(&app_data, &PathBuf::from(vault_root));
+    let db_path = sqlite_index::index_db_path(&state_dir);
+    let mut conn = sqlite_index::open_connection(&db_path)?;
+    sqlite_index::run_migrations(&mut conn)?;
+    sqlite_index::search_fts(&conn, &query, limit.unwrap_or(50))
+}
+
+#[tauri::command]
+fn index_delete(app: tauri::AppHandle, vault_root: String) -> Result<(), String> {
+    let app_data = resolve_app_local_data_dir(&app)?;
+    let state_dir = app_state::get_vault_state_dir(&app_data, &PathBuf::from(vault_root));
+    sqlite_index::delete_index(&state_dir)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -236,7 +278,11 @@ pub fn run() {
             read_state_json,
             write_state_json,
             delete_vault_state,
-            write_conflict_backup
+            write_conflict_backup,
+            index_check_health,
+            index_rebuild_from_vault,
+            index_search_fts,
+            index_delete
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

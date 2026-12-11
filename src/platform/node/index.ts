@@ -1,6 +1,7 @@
 import os from 'node:os';
 import type { PlatformAdapters, ShellAdapter, ShellInfo } from '../types';
 import { createNodeAppStateAdapter } from './nodeAppStateAdapter';
+import { createNodeIndexAdapter } from './nodeIndexAdapter';
 import { createNodeVaultFsAdapter, type NodeVaultFsOptions } from './nodeVaultFsAdapter';
 
 export function createNodeShellAdapter(appStateRoot: string): ShellAdapter {
@@ -23,9 +24,11 @@ export function createNodePlatformAdapters(
   appStateRoot: string,
   options?: NodeVaultFsOptions,
 ): PlatformAdapters {
+  const vaultFs = createNodeVaultFsAdapter(appStateRoot, options);
   return {
     shell: createNodeShellAdapter(appStateRoot),
-    vaultFs: createNodeVaultFsAdapter(appStateRoot, options),
+    vaultFs,
     appState: createNodeAppStateAdapter(appStateRoot),
+    index: createNodeIndexAdapter(appStateRoot, vaultFs),
   };
 }

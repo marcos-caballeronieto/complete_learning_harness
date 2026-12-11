@@ -1,9 +1,11 @@
 import {
   createBrowserAppStateAdapter,
+  createBrowserIndexAdapter,
   createBrowserVaultFsAdapter,
 } from './browser/fallbackAdapters';
 import { createBrowserShellAdapter } from './browser/shellAdapter';
 import { createTauriAppStateAdapter } from './tauri/appStateAdapter';
+import { createTauriIndexAdapter } from './tauri/indexAdapter';
 import { createTauriShellAdapter } from './tauri/shellAdapter';
 import { createTauriVaultFsAdapter } from './tauri/vaultFsAdapter';
 import type { PlatformAdapters, ShellAdapter } from './types';
@@ -12,7 +14,12 @@ export type {
   AppRuntime,
   AppStateAdapter,
   FileMetadata,
+  IndexAdapter,
+  IndexHealth,
+  MigrationResult,
   PlatformAdapters,
+  RebuildSummary,
+  SearchResult,
   ShellAdapter,
   ShellInfo,
   TextFileReadResult,
@@ -36,6 +43,7 @@ export function createPlatformAdapters(): PlatformAdapters {
       shell: createTauriShellAdapter(),
       vaultFs: createTauriVaultFsAdapter(),
       appState: createTauriAppStateAdapter(),
+      index: createTauriIndexAdapter(),
     };
   }
 
@@ -43,5 +51,6 @@ export function createPlatformAdapters(): PlatformAdapters {
     shell: createBrowserShellAdapter(),
     vaultFs: createBrowserVaultFsAdapter(),
     appState: createBrowserAppStateAdapter(),
+    index: createBrowserIndexAdapter(),
   };
 }

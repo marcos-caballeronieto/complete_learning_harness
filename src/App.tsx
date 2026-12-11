@@ -1,8 +1,11 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { ES_STRINGS } from './i18n/es';
 import {
   createPlatformAdapters,
+  type IndexHealth,
   type PlatformAdapters,
+  type RebuildSummary,
+  type SearchResult,
   type ShellAdapter,
   type ShellInfo,
 } from './platform';
@@ -39,6 +42,14 @@ export function App({ shellAdapter, platformAdapters }: AppProps) {
   const [vaultError, setVaultError] = useState<string | null>(null);
   const [vaultNotice, setVaultNotice] = useState<string | null>(null);
 
+  const [indexHealth, setIndexHealth] = useState<IndexHealth | null>(null);
+  const [rebuildSummary, setRebuildSummary] = useState<RebuildSummary | null>(null);
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [searchResults, setSearchResults] = useState<SearchResult[] | null>(null);
+  const [indexBusy, setIndexBusy] = useState<boolean>(false);
+  const [indexError, setIndexError] = useState<string | null>(null);
+  const [indexNotice, setIndexNotice] = useState<string | null>(null);
+
   const loadInfo = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -57,6 +68,28 @@ export function App({ shellAdapter, platformAdapters }: AppProps) {
     void loadInfo();
   }, [loadInfo]);
 
+  const resetIndexView = useCallback(() => {
+    setIndexHealth(null);
+    setRebuildSummary(null);
+    setSearchQuery('');
+    setSearchResults(null);
+    setIndexError(null);
+    setIndexNotice(null);
+  }, []);
+
+  const refreshIndexHealth = useCallback(
+    async (vaultRoot: string) => {
+      try {
+        const health = await adapters.index.checkHealth(vaultRoot);
+        setIndexHealth(health);
+      } catch (err) {
+        const detail = err instanceof Error ? err.message : String(err);
+        setIndexError(`${ES_STRINGS.index.errorPrefix} ${detail}`);
+      }
+    },
+    [adapters],
+  );
+
   const handlePickVault = useCallback(async () => {
     setVaultBusy(true);
     setVaultError(null);
@@ -68,13 +101,15 @@ export function App({ shellAdapter, platformAdapters }: AppProps) {
       }
       const session = await vaultSessionService.openVault(picked);
       setVaultSession(session);
+      resetIndexView();
+      await refreshIndexHealth(session.vaultRoot);
     } catch (err) {
       const detail = err instanceof Error ? err.message : String(err);
       setVaultError(`${ES_STRINGS.vault.errorPrefix} ${detail}`);
     } finally {
       setVaultBusy(false);
     }
-  }, [adapters, vaultSessionService]);
+  }, [adapters, refreshIndexHealth, resetIndexView, vaultSessionService]);
 
   const handleReopenLastVault = useCallback(async () => {
     setVaultBusy(true);
@@ -87,20 +122,82 @@ export function App({ shellAdapter, platformAdapters }: AppProps) {
         return;
       }
       setVaultSession(session);
+      resetIndexView();
+      await refreshIndexHealth(session.vaultRoot);
     } catch (err) {
       const detail = err instanceof Error ? err.message : String(err);
       setVaultError(`${ES_STRINGS.vault.errorPrefix} ${detail}`);
     } finally {
       setVaultBusy(false);
     }
-  }, [vaultSessionService]);
+  }, [refreshIndexHealth, resetIndexView, vaultSessionService]);
 
   const handleCloseVault = useCallback(() => {
     vaultSessionService.closeVault();
     setVaultSession(null);
     setVaultError(null);
     setVaultNotice(null);
-  }, [vaultSessionService]);
+    resetIndexView();
+  }, [resetIndexView, vaultSessionService]);
+
+  const handleRebuildIndex = useCallback(async () => {
+    if (!vaultSession) return;
+    setIndexBusy(true);
+    setIndexError(null);
+    setIndexNotice(null);
+    try {
+      const summary = await adapters.index.rebuildFromVault(vaultSession.vaultRoot);
+      setRebuildSummary(summary);
+      await refreshIndexHealth(vaultSession.vaultRoot);
+      if (searchQuery.trim()) {
+        const hits = await adapters.index.searchFts(vaultSession.vaultRoot, searchQuery);
+        setSearchResults(hits);
+      }
+    } catch (err) {
+      const detail = err instanceof Error ? err.message : String(err);
+      setIndexError(`${ES_STRINGS.index.errorPrefix} ${detail}`);
+    } finally {
+      setIndexBusy(false);
+    }
+  }, [adapters, refreshIndexHealth, searchQuery, vaultSession]);
+
+  const handleDeleteIndex = useCallback(async () => {
+    if (!vaultSession) return;
+    setIndexBusy(true);
+    setIndexError(null);
+    try {
+      await adapters.index.deleteIndex(vaultSession.vaultRoot);
+      setRebuildSummary(null);
+      setSearchResults(null);
+      setIndexHealth(null);
+      setIndexNotice(ES_STRINGS.index.deletedNotice);
+    } catch (err) {
+      const detail = err instanceof Error ? err.message : String(err);
+      setIndexError(`${ES_STRINGS.index.errorPrefix} ${detail}`);
+    } finally {
+      setIndexBusy(false);
+    }
+  }, [adapters, vaultSession]);
+
+  const handleSearch = useCallback(
+    async (event: FormEvent) => {
+      event.preventDefault();
+      if (!vaultSession) return;
+      setIndexBusy(true);
+      setIndexError(null);
+      setIndexNotice(null);
+      try {
+        const hits = await adapters.index.searchFts(vaultSession.vaultRoot, searchQuery);
+        setSearchResults(hits);
+      } catch (err) {
+        const detail = err instanceof Error ? err.message : String(err);
+        setIndexError(`${ES_STRINGS.index.errorPrefix} ${detail}`);
+      } finally {
+        setIndexBusy(false);
+      }
+    },
+    [adapters, searchQuery, vaultSession],
+  );
 
   return (
     <main className="app-shell">
@@ -190,6 +287,110 @@ export function App({ shellAdapter, platformAdapters }: AppProps) {
           <p className="panel-description">{ES_STRINGS.vault.noVaultOpen}</p>
         )}
       </section>
+
+      {vaultSession ? (
+        <section className="panel" aria-labelledby="index-heading">
+          <div className="panel-header">
+            <h2 id="index-heading">{ES_STRINGS.index.heading}</h2>
+            <div className="action-row">
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => void handleRebuildIndex()}
+                disabled={indexBusy}
+              >
+                {indexBusy
+                  ? ES_STRINGS.index.rebuildingButton
+                  : ES_STRINGS.index.rebuildButton}
+              </button>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => void handleDeleteIndex()}
+                disabled={indexBusy}
+              >
+                {ES_STRINGS.index.deleteButton}
+              </button>
+            </div>
+          </div>
+
+          <p className="panel-description">{ES_STRINGS.index.description}</p>
+
+          {indexError ? (
+            <div role="alert" className="alert-error">
+              {indexError}
+            </div>
+          ) : null}
+
+          {indexNotice ? <p className="panel-description">{indexNotice}</p> : null}
+
+          {indexHealth || rebuildSummary ? (
+            <dl className="diagnostics-grid">
+              {indexHealth ? (
+                <div className="diag-item">
+                  <dt>{ES_STRINGS.index.fields.sqliteVersion}</dt>
+                  <dd>
+                    {indexHealth.sqliteVersion} ·{' '}
+                    {indexHealth.fts5Enabled
+                      ? ES_STRINGS.index.ftsReady
+                      : ES_STRINGS.index.ftsMissing}
+                  </dd>
+                </div>
+              ) : null}
+              <div className="diag-item">
+                <dt>{ES_STRINGS.index.fields.indexedNotes}</dt>
+                <dd>
+                  {rebuildSummary?.indexedNotes ?? indexHealth?.noteCount ?? 0}
+                </dd>
+              </div>
+              {rebuildSummary ? (
+                <>
+                  <div className="diag-item">
+                    <dt>{ES_STRINGS.index.fields.elapsedMs}</dt>
+                    <dd>{rebuildSummary.elapsedMs} ms</dd>
+                  </div>
+                  <div className="diag-item">
+                    <dt>{ES_STRINGS.index.fields.warnings}</dt>
+                    <dd>{rebuildSummary.warnings.length}</dd>
+                  </div>
+                </>
+              ) : null}
+            </dl>
+          ) : null}
+
+          <form className="search-form" onSubmit={(e) => void handleSearch(e)}>
+            <input
+              type="search"
+              className="search-input"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={ES_STRINGS.index.searchPlaceholder}
+              aria-label={ES_STRINGS.index.searchPlaceholder}
+            />
+            <button type="submit" className="btn-primary" disabled={indexBusy}>
+              {indexBusy
+                ? ES_STRINGS.index.searchingButton
+                : ES_STRINGS.index.searchButton}
+            </button>
+          </form>
+
+          {searchResults ? (
+            searchResults.length > 0 ? (
+              <ul className="search-results">
+                {searchResults.map((hit) => (
+                  <li key={hit.relativePath} className="search-result-item">
+                    <strong>{hit.title}</strong>
+                    <span className="search-result-path">{hit.relativePath}</span>
+                    <p className="search-result-snippet">{hit.snippet}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="panel-description">{ES_STRINGS.index.noResults}</p>
+            )
+          ) : null}
+        </section>
+      ) : null}
 
       <section className="panel" aria-labelledby="diag-heading">
         <div className="panel-header">

@@ -50,6 +50,39 @@ export interface TrashResult {
   backupPath: string | null;
 }
 
+export interface IndexHealth {
+  sqliteVersion: string;
+  fts5Enabled: boolean;
+  schemaVersion: number;
+  parserVersion: number;
+  noteCount: number;
+  dbPath: string;
+}
+
+export interface MigrationResult {
+  previousSchemaVersion: number;
+  currentSchemaVersion: number;
+  migrationsApplied: number;
+  requiresFullReindex: boolean;
+}
+
+export interface SearchResult {
+  relativePath: string;
+  title: string;
+  snippet: string;
+  rank: number;
+  category: string | null;
+  confidentiality: string;
+}
+
+export interface RebuildSummary {
+  indexedNotes: number;
+  skippedNonMarkdown: number;
+  warnings: string[];
+  elapsedMs: number;
+  dbPath: string;
+}
+
 export interface VaultFsAdapter {
   pickVaultFolder(): Promise<string | null>;
   validateVaultPath(
@@ -101,8 +134,16 @@ export interface AppStateAdapter {
   ): Promise<string>;
 }
 
+export interface IndexAdapter {
+  checkHealth(vaultRoot: string): Promise<IndexHealth>;
+  rebuildFromVault(vaultRoot: string): Promise<RebuildSummary>;
+  searchFts(vaultRoot: string, query: string, limit?: number): Promise<SearchResult[]>;
+  deleteIndex(vaultRoot: string): Promise<void>;
+}
+
 export interface PlatformAdapters {
   shell: ShellAdapter;
   vaultFs: VaultFsAdapter;
   appState: AppStateAdapter;
+  index: IndexAdapter;
 }

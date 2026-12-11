@@ -1,4 +1,4 @@
-import type { AppStateAdapter, VaultFsAdapter } from '../types';
+import type { AppStateAdapter, IndexAdapter, VaultFsAdapter } from '../types';
 
 const NATIVE_REQUIRED_MSG =
   'Esta operación del sistema de archivos requiere ejecutar la aplicación nativa Tauri.';
@@ -35,5 +35,18 @@ export function createBrowserAppStateAdapter(): AppStateAdapter {
     writeStateJson: () => fail(),
     deleteVaultState: () => fail(),
     writeConflictBackup: () => fail(),
+  };
+}
+
+export function createBrowserIndexAdapter(): IndexAdapter {
+  const fail = async <T>(): Promise<T> => {
+    throw new Error(NATIVE_REQUIRED_MSG);
+  };
+
+  return {
+    checkHealth: () => fail(),
+    rebuildFromVault: () => fail(),
+    searchFts: () => fail(),
+    deleteIndex: () => fail(),
   };
 }
