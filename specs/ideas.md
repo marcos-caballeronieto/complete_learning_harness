@@ -34,3 +34,4 @@
 - Make index for university (and other when it is useful) subjects as a mind map instead of a list of pages/topics
 
 - Use scores generated from exam/questions or overall understanding on notes/topics to feedback the user on their learning progress and areas that need improvement, and adjust the learning plan accordingly as well as using it for the spaced repetition and active recall techniques to enhance learning and retention of information.
+- Differenciate between AI generated content and user-generated content and user content enhanced by AI, and provide options for the user to review and edit AI-generated content to ensure accuracy and relevance to their learning objectives.,
