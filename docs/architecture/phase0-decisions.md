@@ -130,5 +130,5 @@ Before overwriting an open note on save:
 |---|---|---|---|---|
 | SQLite + FTS5 on desktop & mobile | `rusqlite` (bundled + FTS5) vs `@tauri-apps/plugin-sql` | Step 0.4 | Desktop verified (Android in Step 0.7) | Selected `rusqlite` (`0.32.1`, `bundled` SQLite `3.46.0` with `ENABLE_FTS5`) + `unicode61 remove_diacritics 2`; migrations & full Markdown rebuild verified |
 | Markdown editor & Wikilink preservation | `Milkdown` vs `BlockNote` (+ raw/live fallback) | Step 0.5 | Desktop verified (Mobile IME check in Step 0.7) | Selected `Milkdown` (`@milkdown/kit` `7.25.0`, CommonMark + GFM) + `Unified/Remark` + Raw Markdown fallback; rejected `BlockNote` (lossy Markdown); see [editor-poc-evaluation.md](./editor-poc-evaluation.md) |
-| Graph rendering at 3k–5k nodes | `Sigma.js` vs `Cytoscape.js` | Step 0.6 | Pending | — |
+| Graph rendering at 3k–5k nodes | `Sigma.js` vs `Cytoscape.js` | Step 0.6 | Desktop verified (Mobile touch check in Step 0.7) | Selected `Sigma.js` (`4.1.0`, WebGL2) + `Graphology` (`0.26.0`); 3k/5k timings recorded in [graph-poc-evaluation.md](./graph-poc-evaluation.md) |
 | Mobile target & storage adapter | Tauri 2 Android (physical device via USB/ADB) | Step 0.7 | Pending | — |

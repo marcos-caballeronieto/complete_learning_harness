@@ -35,6 +35,15 @@ if (typeof document !== 'undefined' && !document.elementFromPoint) {
   document.elementFromPoint = () => null;
 }
 
+if (typeof globalThis.WebGL2RenderingContext === 'undefined') {
+  (globalThis as unknown as Record<string, unknown>).WebGL2RenderingContext = {
+    UNSIGNED_BYTE: 0x1401,
+    FLOAT: 0x1406,
+    UNSIGNED_SHORT: 0x1403,
+    UNSIGNED_INT: 0x1405,
+  };
+}
+
 afterEach(() => {
   cleanup();
 });

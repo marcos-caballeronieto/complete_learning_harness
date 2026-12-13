@@ -93,6 +93,42 @@ export const ES_STRINGS = {
     vaultHint:
       'Abre una carpeta de bóveda arriba para probar el guardado atómico y la reapertura directa en disco.',
   },
+  graph: {
+    heading: 'Grafo de conocimiento a gran escala (Paso 0.6)',
+    description:
+      'Prototipo con Sigma.js (WebGL) y Graphology para renderizar miles de notas, filtrar por carpeta/categoría/etiqueta y alternar entre grafo completo y local.',
+    nodesUnit: 'nodos',
+    loadButton: 'Cargar grafo de prueba',
+    reloadButton: 'Regenerar grafo',
+    idleHint:
+      'Pulsa «Cargar grafo de prueba» para generar 3000 o 5000 notas sintéticas y medir el renderizado WebGL sin ralentizar el arranque.',
+    viewLabel: 'Vista del grafo',
+    fullViewButton: 'Grafo completo',
+    localViewButton: 'Grafo local (1 salto)',
+    selectHubButton: 'Seleccionar nodo principal',
+    canvasAriaLabel: 'Lienzo interactivo del grafo de notas',
+    webglFallbackNote:
+      'WebGL no está disponible en este entorno de prueba; selecciona un nodo de muestra para comprobar la vista local y el filtrado:',
+    rendererWebgl: 'WebGL (Sigma.js)',
+    rendererFallback: 'Respaldo sin WebGL',
+    selectedNodeLabel: 'Nodo seleccionado',
+    connectionsLabel: 'Conexiones',
+    filters: {
+      folder: 'Carpeta',
+      category: 'Categoría',
+      tag: 'Etiqueta',
+      all: 'Todas',
+      clear: 'Limpiar filtros',
+    },
+    metrics: {
+      visibleNodes: 'Nodos visibles',
+      edges: 'Enlaces',
+      renderer: 'Motor gráfico',
+      buildTime: 'Construcción + diseño',
+      renderTime: 'Renderizado inicial',
+      interactionTime: 'Último filtro / interacción',
+    },
+  },
   roadmap: {
     heading: 'Estado de prototipos (Fase 0)',
     cards: [
@@ -113,7 +149,7 @@ export const ES_STRINGS = {
       },
       {
         title: 'Grafo de conocimiento',
-        status: 'Pendiente (Paso 0.6)',
+        status: 'Completado (Paso 0.6)',
         detail: 'Prueba de rendimiento con varios miles de nodos.',
       },
     ],

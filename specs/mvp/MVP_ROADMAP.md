@@ -74,7 +74,7 @@ Verify the architecture decisions listed in section 15 before building the compl
 - [ ] Verify SQLite FTS5 availability and migrations on target platforms.
 - [x] Compare the candidate Markdown editor against the minimum editor requirements.
 - [x] Verify Wikilinks remain in Markdown edit and preview modes.
-- [ ] Verify the graph library renders and interacts with a few thousand nodes.
+- [x] Verify the graph library renders and interacts with a few thousand nodes.
 - [x] Define the app-state/cache location separately from authored Markdown.
 - [x] Define frontmatter and conflict backup policies.
 
@@ -84,7 +84,7 @@ Verify the architecture decisions listed in section 15 before building the compl
 - [x] Platform-adapter tests cover all native file operations used by the MVP.
 - [x] Editor POC test writes and reopens representative Markdown structures.
 - [x] FTS5 POC test creates, searches and deletes a test index.
-- [ ] Large-node POC test records render and interaction timing.
+- [x] Large-node POC test records render and interaction timing.
 - [x] A migration test can delete state and rebuild it from Markdown.
 
 #### Manual verification

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { EditorPocPanel } from './editor/EditorPocPanel';
+import { GraphPocPanel } from './graph/GraphPocPanel';
 import { ES_STRINGS } from './i18n/es';
 import {
   createPlatformAdapters,
@@ -397,6 +398,8 @@ export function App({ shellAdapter, platformAdapters }: AppProps) {
         vaultRoot={vaultSession?.vaultRoot ?? null}
         vaultFs={adapters.vaultFs}
       />
+
+      <GraphPocPanel />
 
       <section className="panel" aria-labelledby="diag-heading">
         <div className="panel-header">
